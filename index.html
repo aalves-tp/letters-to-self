@@ -1,15 +1,31 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f4f0e6">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e6d2a9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Postscript">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="icon" type="image/png" href="./icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>Postscript</title>
 <style>
-body{background:#f4f0e6;color:#23453e;display:grid;min-height:100svh;place-items:center;margin:0;font:16px system-ui}
-main{background:#fffdf6;border:1px solid #ddd7c8;box-shadow:0 9px 24px #66502410,0 3px #fffaf0,0 4px #d6d2c2;padding:clamp(24px,6vw,50px);border-radius:5px;margin:18px;text-align:center}
-strong{font:italic bold 28px Georgia}h1{font:normal clamp(30px,6vw,48px) Georgia;margin:22px 0}p{color:#76674e;font-size:14px}
-a{display:inline-block;background:#215546;color:white;border-radius:9px;padding:15px 24px;text-decoration:none;font-weight:600}
+*{box-sizing:border-box}html,body{overflow-x:hidden;touch-action:pan-y}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top)) 5% calc(20px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 5% 12%,#eca46463,transparent 45%),radial-gradient(ellipse at center,#f7e6bf,#dfc79f 70%,#bb9872);color:#293e36;font:16px/1.55 system-ui}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='155' height='155'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.26;mix-blend-mode:multiply}
+main{width:min(100%,460px);min-width:0;padding:clamp(20px,6vw,38px);background:linear-gradient(175deg,transparent 48%,#a87e4820 49%,#fff9de99 49.5%,transparent 51%),linear-gradient(110deg,#efd9ab,#fdf0ce,#eedab5);box-shadow:inset 0 0 25px #9e611b29,0 2px #b2986b,1px 4px #f2dcb1,1px 5px #a68e63,0 12px 22px #45290735}
+header{display:flex;align-items:center;justify-content:space-between;font:bold italic 27px Georgia}img{width:64px;border-radius:13px;transform:rotate(5deg)}h1{font:normal clamp(28px,8vw,41px) Georgia;letter-spacing:-.04em;margin:24px 0 16px}p{font-size:15px}a{display:block;text-align:center;background:#2f5649;color:#fff2cf;border-radius:4px;padding:14px 10px;box-shadow:0 3px #1f372d;text-decoration:none;font-weight:600;margin:24px 0}footer{font:bold 12px monospace;letter-spacing:1px;color:#624930;display:flex;align-items:center;gap:12px}footer:after{content:'';height:6px;flex:1;background:repeating-linear-gradient(120deg,#ad482a 0 10px,transparent 10px 18px,#34594e 18px 28px,transparent 28px 36px);opacity:.65}
 </style></head>
-<body><main><strong>Postscript</strong><h1>To my future self</h1>
-<p>Opening your private Google editor…</p>
-<a href="https://script.google.com/macros/s/AKfycbx-8L4Sw7RZql7ZPGTp8iYSfW6tKVHjOVcNptMLV4xv-d67dOPalDTwhh0JZNM2_LNn/exec">Write a letter &nbsp; →</a>
-</main><script>location.replace(document.querySelector('a').href)</script></body></html>
+<body><main><header>Postscript<img src="./icon-180.png" alt="" width="64" height="64"></header>
+<h1>To my future self</h1>
+<p id="hint">In Safari, choose <b>Share → Add to Home Screen</b> on this page. Keep <b>Open as Web App</b> on, then tap <b>Add</b>.</p>
+<a id="editor" href="https://script.google.com/macros/s/AKfycbx-8L4Sw7RZql7ZPGTp8iYSfW6tKVHjOVcNptMLV4xv-d67dOPalDTwhh0JZNM2_LNn/exec">Write a letter &nbsp; →</a>
+<footer>CURITIBA · BRASIL</footer></main>
+<script>
+const installed = navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+if (installed) {
+  document.getElementById('hint').textContent = 'Opening your private editor… If it stays here, tap below.';
+  window.location.replace(document.getElementById('editor').href);
+}
+</script></body></html>
